@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Acha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="floating-stars" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero" role="banner" aria-label="Birthday header">
+      <h1 class="neon">Happy Birthday dearest Acha!!!</h1>
+
+      <p class="birthday-message">
+To the best Acha in the world,<br>
+I hope you like this small gift. I'm so grateful to have you in my life. You are my biggest inspiration. You make me want to work harder and become a better person every day.<br>
+Enjoy your special day. I love you sooo much ❤️
+      </p>
+
+      <button id="relightBtn" class="btn ghost" aria-hidden="true" style="display:none;">Relight Candles</button>
+    </header>
+
+    <section class="stage" role="region" aria-label="Cake stage">
+      <div class="cake-wrap" aria-hidden="false">
+        <!-- Enhanced Birthday Cake SVG with realistic candles -->
+        <svg id="cake" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cakeTitle">
+          <title id="cakeTitle">Birthday cake with candles</title>
+          
+          <!-- Definitions for gradients and patterns -->
+          <defs>
+            <!-- Cake gradients -->
+            <linearGradient id="cakeGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+            </linearGradient>
+            
+            <linearGradient id="cakeGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#A0522D;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+            </linearGradient>
+            
+            <linearGradient id="cakeGradient3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#CD853F;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+            </linearGradient>
+            
+            <!-- Frosting gradient -->
+            <linearGradient id="frostingGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#FFE4E1;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#FFC0CB;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:1" />
+            </linearGradient>
+            
+            <!-- Realistic candle wax gradient -->
+            <linearGradient id="candleWax" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#FFF5E6;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#FFEFD5;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FFE4C4;stop-opacity:1" />
+            </linearGradient>
+
+            <!-- Candle stripe patterns -->
+            <pattern id="stripes1" patternUnits="userSpaceOnUse" width="4" height="4">
+              <rect width="2" height="4" fill="#FFB6C1"/>
+              <rect x="2" width="2" height="4" fill="#FFF5E6"/>
+            </pattern>
+            
+            <pattern id="stripes2" patternUnits="userSpaceOnUse" width="4" height="4">
+              <rect width="2" height="4" fill="#87CEEB"/>
+              <rect x="2" width="2" height="4" fill="#FFF5E6"/>
+            </pattern>
+
+            <pattern id="stripes3" patternUnits="userSpaceOnUse" width="4" height="4">
+              <rect width="2" height="4" fill="#98FB98"/>
+              <rect x="2" width="2" height="4" fill="#FFF5E6"/>
+            </pattern>
+            
+            <!-- Realistic flame gradient -->
+            <radialGradient id="flameGradient">
+              <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.9" />
+              <stop offset="20%" style="stop-color:#FFF8DC;stop-opacity:1" />
+              <stop offset="40%" style="stop-color:#FFD700;stop-opacity:1" />
+              <stop offset="70%" style="stop-color:#FFA500;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FF4500;stop-opacity:0.6" />
+            </radialGradient>
+
+            <!-- Flame inner glow -->
+            <radialGradient id="innerFlame">
+              <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#FFFFE0;stop-opacity:0.8" />
+              <stop offset="100%" style="stop-color:#FFD700;stop-opacity:0" />
+            </radialGradient>
+            
+            <!-- Shadow filter -->
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+              <feOffset dx="2" dy="4" result="offsetblur"/>
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.3"/>
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <!-- Candle shadow -->
+            <filter id="candleShadow">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1"/>
+              <feOffset dx="1" dy="2" result="offsetblur"/>
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.4"/>
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Cake plate -->
+          <ellipse cx="300" cy="350" rx="280" ry="35" fill="#D0D0D0" opacity="0.3" />
+          <ellipse cx="300" cy="345" rx="250" ry="30" fill="#E8E8E8" opacity="0.5" />
+          
+          <!-- Cake base layers -->
+          <g filter="url(#shadow)">
+            <!-- Bottom layer -->
+            <rect x="75" y="240" width="450" height="100" rx="20" fill="url(#cakeGradient1)" />
+            <rect x="75" y="235" width="450" height="10" rx="5" fill="#654321" opacity="0.3" />
+            
+            <!-- Middle layer -->
+            <rect x="100" y="160" width="400" height="80" rx="18" fill="url(#cakeGradient2)" />
+            <rect x="100" y="155" width="400" height="10" rx="5" fill="#8B4513" opacity="0.3" />
+            
+            <!-- Top layer -->
+            <rect x="125" y="90" width="350" height="70" rx="16" fill="url(#cakeGradient3)" />
+            <rect x="125" y="85" width="350" height="10" rx="5" fill="#A0522D" opacity="0.3" />
+          </g>
+
+          <!-- Decorative frosting with drips -->
+          <g aria-hidden="true">
+            <!-- Bottom layer frosting -->
+            <path d="M75 270 Q150 260 300 265 T525 270" 
+                  stroke="url(#frostingGradient)" stroke-width="20" fill="none" stroke-linecap="round" />
+            <ellipse cx="120" cy="285" rx="15" ry="25" fill="url(#frostingGradient)" />
+            <ellipse cx="200" cy="290" rx="12" ry="20" fill="url(#frostingGradient)" />
+            <ellipse cx="400" cy="288" rx="14" ry="22" fill="url(#frostingGradient)" />
+            <ellipse cx="480" cy="285" rx="13" ry="24" fill="url(#frostingGradient)" />
+            
+            <!-- Middle layer frosting -->
+            <path d="M100 185 Q200 175 300 180 T500 185" 
+                  stroke="url(#frostingGradient)" stroke-width="18" fill="none" stroke-linecap="round" />
+            <ellipse cx="140" cy="200" rx="12" ry="20" fill="url(#frostingGradient)" />
+            <ellipse cx="300" cy="205" rx="10" ry="18" fill="url(#frostingGradient)" />
+            <ellipse cx="460" cy="200" rx="11" ry="19" fill="url(#frostingGradient)" />
+            
+            <!-- Top layer frosting -->
+            <path d="M125 105 Q225 95 300 100 T475 105" 
+                  stroke="url(#frostingGradient)" stroke-width="16" fill="none" stroke-linecap="round" />
+          </g>
+
+          <!-- Decorative elements -->
+          <g aria-hidden="true">
+            <!-- Sprinkles -->
+            <rect x="180" y="120" width="3" height="12" rx="1" fill="#FF69B4" transform="rotate(25 180 120)" />
+            <rect x="250" y="115" width="3" height="12" rx="1" fill="#00CED1" transform="rotate(-30 250 115)" />
+            <rect x="320" y="125" width="3" height="12" rx="1" fill="#FFD700" transform="rotate(45 320 125)" />
+            <rect x="380" y="118" width="3" height="12" rx="1" fill="#32CD32" transform="rotate(-15 380 118)" />
+            <rect x="420" y="122" width="3" height="12" rx="1" fill="#FF4500" transform="rotate(60 420 122)" />
+            
+            <!-- Hearts decoration -->
+            <path d="M 200,200 C 200,190 190,185 185,195 C 180,185 170,190 170,200 C 170,210 185,225 185,225 C 185,225 200,210 200,200 Z" 
+                  fill="#FF69B4" opacity="0.6" />
+            <path d="M 430,210 C 430,200 420,195 415,205 C 410,195 400,200 400,210 C 400,220 415,235 415,235 C 415,235 430,220 430,210 Z" 
+                  fill="#FF69B4" opacity="0.6" />
+          </g>
+
+          <!-- Realistic Candles -->
+          <g class="candles" aria-hidden="false">
+            <!-- Candle 1 - Pink striped -->
+            <g class="candle-group" transform="translate(150,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="url(#stripes1)" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#FFE0EC" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#FFB6C1" opacity="0.6" />
+                <!-- Wick -->
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 2 - Blue striped -->
+            <g class="candle-group" transform="translate(200,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="url(#stripes2)" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#E0F2FF" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#87CEEB" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 3 - Yellow solid -->
+            <g class="candle-group" transform="translate(250,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="#FFE066" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#FFF3D6" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#FFD700" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 4 - Purple solid -->
+            <g class="candle-group" transform="translate(300,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="#DDA0DD" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#F0E0F0" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#BA55D3" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 5 - Green striped -->
+            <g class="candle-group" transform="translate(350,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="url(#stripes3)" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#E0FFE0" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#98FB98" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 6 - Orange solid -->
+            <g class="candle-group" transform="translate(400,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="#FFA366" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#FFE5D6" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#FF8C00" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+
+            <!-- Candle 7 - Red solid -->
+            <g class="candle-group" transform="translate(450,55)">
+              <g filter="url(#candleShadow)">
+                <rect x="0" y="-30" width="12" height="32" rx="1" fill="#FF6B6B" />
+                <ellipse cx="6" cy="-30" rx="6" ry="2" fill="#FFE0E0" />
+                <ellipse cx="6" cy="2" rx="6" ry="2" fill="#DC143C" opacity="0.6" />
+                <line x1="6" y1="-30" x2="6" y2="-34" stroke="#333333" stroke-width="1" stroke-linecap="round" />
+              </g>
+              <g class="flame">
+                <ellipse cx="6" cy="-40" rx="5" ry="9" fill="url(#flameGradient)" opacity="0.95" />
+                <ellipse cx="6" cy="-41" rx="2" ry="4" fill="url(#innerFlame)" />
+              </g>
+              <circle class="smoke" cx="6" cy="-42" r="4" fill="#999999" opacity="0" />
+            </g>
+          </g>
+
+          <!-- Sparkles -->
+          <g id="sparkles" opacity="0" aria-hidden="true">
+            <g class="spark-group">
+              <circle class="spark" cx="140" cy="160" r="3" fill="#FFD700" />
+              <path d="M 140,155 L 140,165 M 135,160 L 145,160" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g class="spark-group">
+              <circle class="spark" cx="300" cy="90" r="3" fill="#FFD700" />
+              <path d="M 300,85 L 300,95 M 295,90 L 305,90" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g class="spark-group">
+              <circle class="spark" cx="440" cy="140" r="3" fill="#FFD700" />
+              <path d="M 440,135 L 440,145 M 435,140 L 445,140" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g class="spark-group">
+              <circle class="spark" cx="360" cy="190" r="3" fill="#FFD700" />
+              <path d="M 360,185 L 360,195 M 355,190 L 365,190" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g class="spark-group">
+              <circle class="spark" cx="220" cy="120" r="3" fill="#FFD700" />
+              <path d="M 220,115 L 220,125 M 215,120 L 225,120" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls" aria-hidden="false">
+        <button id="enableMicBtn" class="btn ghost">Enable Mic</button>
+        <button id="blowBtn" class="btn primary">Blow Candle</button>
+        <div id="micStatus" class="mic-status">Mic: off</div>
+      </div>
+    </section>
+
+    <div id="popup" class="popup" aria-hidden="true">
+      <div class="popup-card" role="dialog" aria-modal="true">
+        <h2 class="popup-title">Happy Birthday Acha!</h2>
+        <p class="popup-text">I love you soooo muchh! Hope you have the bestt birthdayyy everr 🥰❤️ </p>
+        <button id="closePopup" class="btn primary">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
